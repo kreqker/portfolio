@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Виктория Павлецова</title>
+    <!-- Подключение шрифтов из Google Fonts для стиля -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- БАЗОВЫЕ СТИЛИ --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #121212;
+            color: #d4d4d4;
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- НАВИГАЦИЯ --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 30px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: background-color 0.4s, padding 0.4s;
+        }
+        header.scrolled {
+            background-color: rgba(18, 18, 18, 0.95);
+            padding: 15px 50px;
+            backdrop-filter: blur(10px);
+        }
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            color: #fff;
+            letter-spacing: 2px;
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+        nav a {
+            color: #a0a0a0;
+            text-decoration: none;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: #fff;
+        }
+
+        /* --- ГЛАВНЫЙ ЭКРАН (HERO) --- */
+        #home {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            background: linear-gradient(rgba(18,18,18,0.4), rgba(18,18,18,0.9)), url('https://images.unsplash.com/photo-1519681393784-d120267933ba?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover fixed;
+        }
+        #home h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 5.5rem;
+            font-weight: 300;
+            color: #fff;
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1.5s ease forwards;
+        }
+        #home p {
+            font-size: 14px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: #b0b0b0;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1.5s ease 0.5s forwards;
+        }
+
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- СЕКЦИИ --- */
+        section {
+            padding: 120px 10%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .section-header {
+            margin-bottom: 60px;
+        }
+        .section-header h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 300;
+            color: #fff;
+        }
+        .section-header p {
+            color: #777;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        /* --- ОБО МНЕ --- */
+        #about .content {
+            display: flex;
+            gap: 60px;
+            align-items: center;
+        }
+        #about img {
+            width: 35%;
+            height: auto;
+            object-fit: cover;
+            filter: grayscale(20%) contrast(1.1); /* Легкий эффект пленки */
+            border-radius: 2px;
+        }
+        #about .text {
+            width: 65%;
+        }
+        #about h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            font-weight: 400;
+            color: #fff;
+            margin-bottom: 20px;
+        }
+        #about p {
+            margin-bottom: 20px;
+            color: #999;
+            font-size: 15px;
+            font-weight: 300;
+        }
+
+        /* --- ГАЛЕРЕЯ (MASONRY) --- */
+        .gallery {
+            column-count: 3;
+            column-gap: 20px;
+        }
+        .gallery-item {
+            break-inside: avoid;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .gallery-item img {
+            width: 100%;
+            display: block;
+            transition: transform 0.8s ease, filter 0.8s ease;
+            filter: grayscale(10%);
+        }
+        .gallery-item:hover img {
+            transform: scale(1.03);
+            filter: grayscale(0%) contrast(1.1);
+        }
+        /* Эффект пленочного зерна поверх фото */
+        .gallery-item::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        /* --- КОНТАКТЫ --- */
+        #contacts {
+            text-align: center;
+            background-color: #0a0a0a;
+            padding: 100px 10%;
+            max-width: 100%;
+        }
+        .form-container {
+            max-width: 500px;
+            margin: 0 auto;
+            text-align: left;
+        }
+        input, textarea {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid #333;
+            padding: 15px 0;
+            margin-bottom: 30px;
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            border-bottom-color: #888;
+        }
+        button {
+            background: transparent;
+            color: #fff;
+            border: 1px solid #555;
+            padding: 15px 40px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+        button:hover {
+            background: #fff;
+            color: #000;
+        }
+        #error-text {
+            color: #ff6b6b;
+            font-size: 12px;
+            display: none;
+            margin-top: -20px;
+            margin-bottom: 20px;
+        }
+
+        /* --- ФУТЕР --- */
+        footer {
+            background: #0a0a0a;
+            padding: 40px;
+            text-align: center;
+            border-top: 1px solid #1a1a1a;
+        }
+        .social-links {
+            margin-bottom: 25px;
+        }
+        .social-links a {
+            color: #777;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 13px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+        .social-links a:hover {
+            color: #fff;
+        }
+        .contact-info {
+            margin-bottom: 20px;
+        }
+        .contact-info a {
+            color: #fff;
+            text-decoration: none;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            margin: 0 15px;
+            transition: color 0.3s;
+        }
+        .contact-info a:hover {
+            color: #888;
+        }
+        .copyright {
+            font-size: 11px;
+            color: #555;
+            letter-spacing: 1px;
+        }
+
+        /* --- АДАПТИВНОСТЬ --- */
+        @media (max-width: 992px) {
+            .gallery { column-count: 2; }
+            #about .content { flex-direction: column; text-align: center; }
+            #about img, #about .text { width: 100%; }
+            #home h1 { font-size: 4rem; }
+            header { padding: 20px; }
+            header.scrolled { padding: 15px 20px; }
+            nav ul { gap: 20px; }
+        }
+        @media (max-width: 600px) {
+            .gallery { column-count: 1; }
+            #home h1 { font-size: 2.8rem; }
+            .contact-info a { font-size: 18px; display: block; margin: 10px 0;}
+            nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="navbar">
+        <a href="#home" class="logo">V. Pavletsova</a>
+        <nav>
+            <ul>
+                <li><a href="#home">Главная</a></li>
+                <li><a href="#about">Обо мне</a></li>
+                <li><a href="#portfolio">Галерея</a></li>
+                <li><a href="#contacts">Контакты</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Главный экран -->
+    <section id="home">
+        <h1>Виктория Павлецова</h1>
+        <p>Фотограф</p>
+    </section>
+
+    <!-- Обо мне -->
+    <section id="about">
+        <div class="section-header">
+            <h2>Обо мне</h2>
+            <p>Мой путь в фотографии</p>
+        </div>
+        <div class="content reveal">
+            <!-- Не забудьте поменять ссылку на ваше фото -->
+            <img src="my.jpg" alt="Виктория Павлецова">
+            <div class="text">
+                <h3>Привет, я Виктория.</h3>
+                <p>Больше всего на свете я ценю тишину. В мире, который постоянно куда-то спешит, я ищу моменты, когда можно остановиться и просто слушать. Меня завораживают старые вещи - в них чувствуется дыхание времени, история и какая-то особая, немного грустная эстетика.</p>
+                <p>Этот сайт - мой личный визуальный дневник. Здесь я собираю кадры природы моего родного города. Я показываю его таким, каким вижу сама: туманным, задумчивым, иногда суровым, но всегда невероятно красивым в своей простоте. Каждая фотография здесь - это моя попытка сохранить тишину и остановить мгновение, которое больше никогда не повторится. Добро пожаловать в мой мир.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Галерея -->
+    <section id="portfolio">
+        <div class="section-header">
+            <h2>Избранные работы</h2>
+            <p>Портфолио</p>
+        </div>
+        <div class="gallery reveal">
+            <!-- Не забудьте заменить картинки на свои (photo1.jpg, photo2.jpg и т.д.) -->
+            <div class="gallery-item">
+                <img src="work1.jpg" alt="Туман">
+            </div>
+            <div class="gallery-item">
+                <img src="work3.jpg" alt="Поезд">
+            </div>
+            <div class="gallery-item">
+                <img src="work5.jpg" alt="Зима">
+            </div>
+            <div class="gallery-item">
+                <img src="work4.jpg" alt="Город">
+            </div>
+            <div class="gallery-item">
+                <img src="work2.jpg" alt="Прошлое">
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты -->
+    <section id="contacts">
+        <div class="section-header" style="text-align: center;">
+            <h2>Связаться со мной</h2>
+            <p>Обсудим ваш проект или сотрудничество</p>
+        </div>
+        <div class="form-container reveal">
+            <form id="contactForm">
+                <input type="text" id="name" placeholder="Ваше имя" required>
+                <input type="email" id="email" placeholder="Email" required>
+                <textarea id="message" rows="4" placeholder="Сообщение" required></textarea>
+                <p id="error-text">Пожалуйста, введите корректный Email (с символом @)</p>
+                <button type="submit">Отправить</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer>
+        <div class="social-links">
+            <a href="https://t.me/kreqker" target="_blank">Telegram</a>
+            <a href="https://vk.com/kreqker" target="_blank">VK</a>
+            <a href="https://instagram.com/kreqker" target="_blank">Instagram</a>
+        </div>
+        <div class="contact-info">
+            <!-- Кликабельный телефон и НОВАЯ почта -->
+            <a href="tel:+79922145555">+7 (992) 214-55-55</a>
+            <a href="mailto:vikulkapav@gmail.com">vikulkapav@gmail.com</a>
+        </div>
+        <p class="copyright">&copy; 2026 Виктория Павлецова. Все права защищены.</p>
+    </footer>
+
+    <script>
+        // 1. Валидация формы
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const errorMsg = document.getElementById('error-text');
+
+            if (email.indexOf('@') === -1) {
+                errorMsg.style.display = 'block';
+                document.getElementById('email').style.borderBottomColor = '#ff6b6b';
+            } else {
+                errorMsg.style.display = 'none';
+                document.getElementById('email').style.borderBottomColor = '#333';
+                alert('Спасибо! Ваше сообщение отправлено Виктории. (Демо-режим)');
+                this.reset();
+            }
+        });
+
+        // 2. Эффект появления элементов при скролле
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            revealElements.forEach(el => {
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 100) {
+                    el.style.opacity = 1;
+                    el.style.transform = 'translateY(0)';
+                }
+            });
+        };
+        
+        revealElements.forEach(el => {
+            el.style.opacity = 0;
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 1s ease';
+        });
+
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll();
+
+        // 3. Изменение фона меню при скролле
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
